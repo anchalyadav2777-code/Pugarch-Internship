@@ -1,0 +1,29 @@
+
+{
+  "employees": [
+    {
+      "id": 101,
+      "name": "Anchal Yadav",
+      "department": "IT",
+      "salary": 30000
+    },
+    {
+      "id": 102,
+      "name": "Ayush Shrivas",
+      "department": "HR",
+      "salary": 35000
+    },
+    {
+      "id": 103,
+      "name": "Rahul Sharma",
+      "department": "Finance",
+      "salary": 40000
+    },
+    {
+      "id": 104,
+      "name": "Priya Patil",
+      "department": "IT",
+      "salary": 32000
+    }
+  ]
+}
