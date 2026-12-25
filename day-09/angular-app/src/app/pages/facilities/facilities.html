@@ -1,0 +1,144 @@
+
+<div class="facilities-page">
+
+  <div class="page-heading">
+    <h2>Facility Management</h2>
+    <p>View and monitor all registered facilities.</p>
+  </div>
+
+  <!-- Search, Filter and Sort -->
+  <div class="filter-container">
+
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search by facility or location..."
+    />
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">All Status</option>
+      <option value="Good">Good</option>
+      <option value="Average">Average</option>
+      <option value="Poor">Poor</option>
+    </select>
+
+    <select [(ngModel)]="sortBy">
+      <option value="name">Sort by Name</option>
+      <option value="cleanliness">Highest Cleanliness</option>
+      <option value="cleanliness-low">Lowest Cleanliness</option>
+    </select>
+
+  </div>
+
+  <!-- Facility Table -->
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Facility ID</th>
+          <th>Facility Name</th>
+          <th>Location</th>
+          <th>Cleanliness Score</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (facility of sortedFacilities; track facility.id) {
+
+          <tr>
+            <td>{{ facility.id }}</td>
+            <td>{{ facility.name }}</td>
+            <td>{{ facility.location }}</td>
+            <td>{{ facility.cleanliness }}/10</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.good]="facility.status === 'Good'"
+                [class.average]="facility.status === 'Average'"
+                [class.poor]="facility.status === 'Poor'"
+              >
+                {{ facility.status }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                type="button"
+                (click)="viewDetails(facility)"
+              >
+                View Details
+              </button>
+            </td>
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+            <td colspan="6" class="no-data">
+              No facilities found.
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="record-count">
+    Showing {{ sortedFacilities.length }} of {{ facilities.length }} facilities
+  </p>
+
+  <!-- Facility Details -->
+  @if (selectedFacility) {
+
+    <div class="details-card">
+
+      <h3>Facility Details</h3>
+
+      <p>
+        <strong>Facility ID:</strong>
+        {{ selectedFacility.id }}
+      </p>
+
+      <p>
+        <strong>Facility Name:</strong>
+        {{ selectedFacility.name }}
+      </p>
+
+      <p>
+        <strong>Location:</strong>
+        {{ selectedFacility.location }}
+      </p>
+
+      <p>
+        <strong>Cleanliness Score:</strong>
+        {{ selectedFacility.cleanliness }}/10
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        {{ selectedFacility.status }}
+      </p>
+
+      <button
+        type="button"
+        (click)="closeDetails()"
+      >
+        Close
+      </button>
+
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,56 @@
+
+<div class="dashboard">
+
+  <div class="page-heading">
+    <h2>Dashboard Overview</h2>
+    <p>Monitor facility conditions and inspection activities.</p>
+  </div>
+
+  @if (loading) {
+    <p>Loading dashboard data...</p>
+  }
+
+  @if (errorMessage) {
+    <p style="color: red;">{{ errorMessage }}</p>
+  }
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <h3>Total Facilities</h3>
+      <h1>{{ totalFacilities }}</h1>
+      <p>Registered facilities</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Inspections</h3>
+      <h1>{{ totalInspections }}</h1>
+      <p>Recorded inspections</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Pending Complaints</h3>
+      <h1>{{ pendingComplaints }}</h1>
+      <p>Complaints API not implemented</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Average Hygiene Score</h3>
+      <h1>{{ averageHygieneScore }}/10</h1>
+      <p>Average facility cleanliness</p>
+    </div>
+
+  </div>
+
+  <div class="welcome-card">
+
+    <h2>Welcome to Facility Inspection Management</h2>
+
+    <p>
+      Use this dashboard to manage facilities, track inspections
+      and monitor hygiene conditions.
+    </p>
+
+  </div>
+
+</div>

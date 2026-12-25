@@ -1,0 +1,140 @@
+
+<div class="inspections-page">
+
+  <div class="page-heading">
+    <h2>Inspection Management</h2>
+    <p>Record and monitor facility inspection activities.</p>
+  </div>
+
+  <div class="form-card">
+
+    <h3>New Inspection</h3>
+
+    <form [formGroup]="inspectionForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Facility</label>
+          <select formControlName="facility">
+            <option value="">Select Facility</option>
+            <option value="Main Office">Main Office</option>
+            <option value="College Hostel">College Hostel</option>
+            <option value="Library Building">Library Building</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Sports Complex">Sports Complex</option>
+          </select>
+          @if (inspectionForm.get('facility')?.invalid &&
+          inspectionForm.get('facility')?.touched) {
+            <small class="error">Please select a facility.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Inspector Name</label>
+          <input type="text" formControlName="inspector"
+                 placeholder="Enter inspector name">
+          @if (inspectionForm.get('inspector')?.invalid &&
+          inspectionForm.get('inspector')?.touched) {
+            <small class="error">Inspector name is required.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Inspection Date</label>
+          <input type="date" formControlName="date">
+          @if (inspectionForm.get('date')?.invalid &&
+          inspectionForm.get('date')?.touched) {
+            <small class="error">Please select a date.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Cleanliness Score (1–10)</label>
+          <input type="number" formControlName="cleanliness"
+                 min="1" max="10">
+          @if (inspectionForm.get('cleanliness')?.invalid &&
+          inspectionForm.get('cleanliness')?.touched) {
+            <small class="error">Enter a score between 1 and 10.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Odor Score (1–10)</label>
+          <input type="number" formControlName="odor"
+                 min="1" max="10">
+          @if (inspectionForm.get('odor')?.invalid &&
+          inspectionForm.get('odor')?.touched) {
+            <small class="error">Enter a score between 1 and 10.</small>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label>Remarks / Complaints</label>
+          <textarea formControlName="remarks"
+                    placeholder="Enter observations or complaints"></textarea>
+          @if (inspectionForm.get('remarks')?.invalid &&
+          inspectionForm.get('remarks')?.touched) {
+            <small class="error">Remarks are required.</small>
+          }
+        </div>
+
+      </div>
+
+      <button type="submit" [disabled]="saving">
+  {{ saving ? 'Saving...' : 'Save Inspection' }}
+</button>
+
+    </form>
+
+  </div>
+
+  <div class="history-card">
+
+    <h3>Inspection History</h3>
+    @if (loading) {
+  <p>Loading inspections...</p>
+}
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Facility</th>
+            <th>Inspector</th>
+            <th>Date</th>
+            <th>Cleanliness</th>
+            <th>Odor</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (inspection of inspections; track inspection.id) {
+            <tr>
+              <td>{{ inspection.id }}</td>
+              <td>{{ inspection.facility }}</td>
+              <td>{{ inspection.inspector }}</td>
+              <td>{{ inspection.date }}</td>
+              <td>{{ inspection.cleanliness }}/10</td>
+              <td>{{ inspection.odor }}/10</td>
+              <td>{{ inspection.remarks }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No inspections recorded.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
